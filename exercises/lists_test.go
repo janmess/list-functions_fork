@@ -43,7 +43,7 @@ func ExampleWeightedSum() {
 	fmt.Println(WeightedSum([]int{}, []int{}))
 
 	// Output:
-	// 10
-	// 32
-	// 0
+	// 10 <nil>
+	// 32 <nil>
+	// 0 <nil>
 }

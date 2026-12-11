@@ -1,5 +1,7 @@
 package exercises
 
+import "errors"
+
 // Sum erwartet eine Liste von Zahlen und liefert ihre Summe.
 // Die Summe der leeren Liste ist `0`.
 //
@@ -53,13 +55,13 @@ func Repeat(pattern []int, length int) []int {
 // `4*1 + 0*3 + 6*1 = 10`.
 //
 // TODO
-func WeightedSum(numbers []int, weights []int) int {
+func WeightedSum(numbers []int, weights []int) (int, error) {
 	ergebnis := 0
 	if len(numbers) != len(weights) {
-		return -1
+		return 0, errors.New("Listen nicht gleichlang")
 	}
 	for i, el := range numbers {
 		ergebnis += el * weights[i]
 	}
-	return ergebnis
+	return ergebnis, nil
 }
