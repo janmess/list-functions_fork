@@ -5,7 +5,11 @@ package exercises
 //
 // TODO
 func Scale(numbers []int, factor int) []int {
-	return []int{}
+	var zahlen []int
+	for _, el := range numbers {
+		zahlen = append(zahlen, el*factor)
+	}
+	return zahlen
 }
 
 // AllDigits erwartet eine Liste von Zahlen und liefert `true`,
@@ -13,7 +17,13 @@ func Scale(numbers []int, factor int) []int {
 //
 // TODO
 func AllDigits(numbers []int) bool {
-	return false
+	for _, el := range numbers {
+		if el > 9 || el < 0 {
+			return false
+		}
+	}
+	return true
+
 }
 
 // MissingToMultiple erwartet zwei Zahlen `n >= 0` und `m > 0` und liefert,
@@ -23,5 +33,9 @@ func AllDigits(numbers []int) bool {
 //
 // TODO
 func MissingToMultiple(n int, m int) int {
-	return 0
+	if n%m == 0 {
+		return 0
+	}
+	ergebnis := m - (n % m)
+	return ergebnis
 }

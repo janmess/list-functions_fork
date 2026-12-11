@@ -5,7 +5,11 @@ package exercises
 //
 // TODO
 func Sum(numbers []int) int {
-	return 0
+	ergebnis := 0
+	for _, el := range numbers {
+		ergebnis += el
+	}
+	return ergebnis
 }
 
 // Product erwartet zwei gleich lange Listen von Zahlen und liefert
@@ -14,7 +18,14 @@ func Sum(numbers []int) int {
 //
 // TODO
 func Product(a []int, b []int) []int {
-	return []int{}
+	var ergebnis []int
+	//ergebnis := []int{}
+	if len(a) == len(b) {
+		for i, el1 := range a {
+			ergebnis = append(ergebnis, el1*b[i])
+		}
+	}
+	return ergebnis
 }
 
 // Repeat erwartet eine nicht leere Liste `pattern` und eine Länge und
@@ -23,7 +34,16 @@ func Product(a []int, b []int) []int {
 //
 // TODO
 func Repeat(pattern []int, length int) []int {
-	return []int{}
+	var ergebnis []int
+	anzahl := length / len(pattern)
+	extra := length % len(pattern)
+	for i := 0; i < anzahl; i++ {
+		ergebnis = append(ergebnis, pattern...)
+	}
+	for i := 0; i < extra; i++ {
+		ergebnis = append(ergebnis, pattern[i])
+	}
+	return ergebnis
 }
 
 // WeightedSum erwartet eine Liste von Zahlen und eine gleich lange
@@ -34,5 +54,12 @@ func Repeat(pattern []int, length int) []int {
 //
 // TODO
 func WeightedSum(numbers []int, weights []int) int {
-	return 0
+	ergebnis := 0
+	if len(numbers) != len(weights) {
+		return -1
+	}
+	for i, el := range numbers {
+		ergebnis += el * weights[i]
+	}
+	return ergebnis
 }
