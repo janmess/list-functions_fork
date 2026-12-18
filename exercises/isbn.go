@@ -10,7 +10,11 @@ package exercises
 //
 // TODO
 func ISBN10CheckDigit(digits []int) int {
-	return 0
+	ergebnis := 0
+	for i, el := range digits {
+		ergebnis += 10 - i*el
+	}
+	return 11 - (ergebnis % 11)
 }
 
 // IsValidISBN10 erwartet die Ziffern einer ISBN-10, mit `10` für
