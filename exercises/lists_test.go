@@ -39,11 +39,11 @@ func ExampleRepeat() {
 
 func ExampleWeightedSum() {
 	fmt.Println(WeightedSum([]int{4, 0, 6}, []int{1, 3, 1}))
-	fmt.Println(WeightedSum([]int{1, 2, 3}, []int{4, 5, 6}))
+	fmt.Println(WeightedSum([]int{1, 2, 3}, []int{4, 5, 6, 0}))
 	fmt.Println(WeightedSum([]int{}, []int{}))
 
 	// Output:
 	// 10 <nil>
-	// 32 <nil>
+	// 0 Listen nicht gleichlang
 	// 0 <nil>
 }
