@@ -6,7 +6,6 @@ func ExampleISBN10CheckDigit() {
 	fmt.Println(ISBN10CheckDigit([]int{0, 3, 0, 6, 4, 0, 6, 1, 5}))
 	fmt.Println(ISBN10CheckDigit([]int{3, 1, 6, 1, 4, 8, 4, 1, 0}))
 	fmt.Println(ISBN10CheckDigit([]int{0, 0, 0, 0, 0, 0, 0, 0, 0}))
-
 	// Output:
 	// 2
 	// 10
